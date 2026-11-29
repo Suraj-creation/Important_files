@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/readme/project-mark.svg" alt="Gemini CBSE Classroom project mark" width="112">
+  <img src="docs/readme/project-art.webp" alt="Textbook open to the bookmarked passage behind a question" width="220">
 </p>
 
 <h1 align="center">Gemini CBSE Classroom</h1>
