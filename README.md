@@ -1,38 +1,28 @@
-Gemini CBSE Classroom
-======================
+<p align="center">
+  <img src="docs/readme/project-mark.svg" alt="Gemini CBSE Classroom project mark" width="112">
+</p>
 
-Single-origin FastAPI backend with an optional React/MUI frontend in `src/`.
+<h1 align="center">Gemini CBSE Classroom</h1>
 
-Prerequisites
--------------
-- Python 3.10+
-- Node.js 18+ (for the React UI)
+<p align="center"><strong>Let a learner ask questions about a textbook passage while staying close to the source material.</strong></p>
 
-Backend (FastAPI)
------------------
-1) Install deps (PowerShell, no activation required):
-- `./venv/Scripts/python.exe -m pip install -r requirements.txt`
-2) Run server:
-- `./venv/Scripts/python.exe -m uvicorn app:app --reload --port 8000`
-- Visit `http://127.0.0.1:8000`
+A CBSE classroom prototype with a FastAPI backend and an optional React/MUI interface. The PDF viewer supports selecting text and sending it for expansion or follow-up chat. The backend keeps preview state in memory.
 
-Frontend (React UI in src/)
----------------------------
-1) Install deps: `npm install`
-2) Dev server: `npm run dev`
-3) Open the URL printed by Vite
+## From page to explanation
 
-Endpoints
----------
-- `POST /api/upload` (multipart) and `POST /api/upload_json` (base64 JSON fallback)
-- `GET /api/files`
-- `GET /api/file/{file_id}/page/{page_num}`
-- `GET /api/file/{file_id}/pdf`
-- `POST /api/expand`
-- `POST /api/chat`
+The [developer specification](Full_Developer_Specification.md) walks through PDF ingestion, page rendering, text selection, expansion, and follow-up requests. [app.py](app.py) implements the same-origin preview and API; the [React frontend](src/App.GeminiClassroom.tsx) organizes the PDF viewer and chat separately.
 
-Notes
------
-- Provide your Gemini API key in the top-right input in the web UI.
-- PDFs render with PDF.js canvas + textLayer for accurate selection.
+## Run the demo
 
+Create and activate a Python 3.10+ virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+python -m uvicorn app:app --reload --port 8000
+```
+
+Open `http://127.0.0.1:8000`. To work on the optional React frontend, use Node.js 18+, then run `npm ci` and `npm run dev`. Configure your own provider settings according to the developer specification.
+
+## Author
+
+**Repository maintainer** [Suraj Kumar](https://github.com/Suraj-creation).
